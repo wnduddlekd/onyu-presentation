@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온유 · 고령층을 위한 AI 카페 키오스크</title>
+<meta name="description" content="터치와 AI 음성 주문을 함께 쓰는 고령층 친화 가로형 카페 키오스크, 온유 프로젝트 발표 페이지">
+<link rel="icon" href="images/character.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&amp;family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app" style="position: relative; width: 100%; height: 100dvh; background: #FAF8F1; font-family: 'Noto Sans KR', sans-serif; color: #1F2422">
+
+<main id="scroller" style="position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth">
+
+<section class="slide" style="background: #E8E9DD">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; position: relative">
+<div style="flex: 1.3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<p class="eyebrow">고령층을 위한 AI 카페 키오스크 UX</p>
+<h1 style="margin: 0; font-size: clamp(48px, 5.6vw, 84px); line-height: 1.18; font-weight: 700; letter-spacing: -0.05em">화면 대신,<br>말로 주문하세요</h1>
+<p class="lead" style="max-width: 560px">"아메리카노 한 잔 주세요" 한마디면 충분해요. 터치와 AI 음성 주문을 함께 쓰는 가로형 키오스크, 온유입니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="https://aicafekiosk-bay.vercel.app/" target="_blank" rel="noopener" class="btn" style="background: #255B45; color: #FFFFFF">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5"></path><path d="M13 10V8a2 2 0 0 1 4 0v3"></path><path d="M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4.5 14a2 2 0 0 1 3.4-2L9 13.5"></path></svg>키오스크 체험하기</a>
+<button type="button" data-go="video" class="btn" style="background: #F0EEE3; color: #255B45">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>소개 영상 보기</button>
+
+</div>
+</div>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center; align-items: center; position: relative; height: 620px">
+<div aria-hidden="true" style="position: absolute; width: 480px; height: 480px; border-radius: 50%; background: #E0E5D5; border: 1px solid #CFD6C4"></div>
+
+<img src="images/character.png" alt="온유 앞치마를 입고 커피를 든 직원 캐릭터" style="position: relative; height: 580px; width: auto">
+<div style="position: absolute; top: 20px; left: -52px; padding: 14px 20px; border-radius: 20px 20px 20px 6px; background: #FFFFFF; border: 1px solid #E4E1D4; font-size: 20px; font-weight: 500; line-height: 1.4">반가워요, 온유예요!<br><span style="font-weight: 500; color: #5B605D">천천히 말씀해 주세요</span></div></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap" style="gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p class="eyebrow">01 · 문제 정의</p>
+<h2 class="h2">어르신에게 키오스크가 어려운 이유</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1.1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 17px; font-weight: 500; color: #255B45">사용자</span>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #5B605D">카페를 이용하는 고령층, 주문 과정에서 어려움을 겪는 노인들</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 17px; font-weight: 500; color: #255B45">문제 제기</span>
+<p style="margin: 0; font-size: 22px; line-height: 1.75">카페 키오스크는 다양한 음료 메뉴와 복잡한 옵션 선택, 작은 글씨, 여러 단계의 결제 과정으로 인해 고령층이 이용하기 어려울 수 있다.</p>
+</div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E4E1D4; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px"><span style="width: 52px; height: 52px; border-radius: 14px; background: #E6EFEA; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#255B45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path></svg></span><span style="font-size: 20px; font-weight: 500">다양한 음료 메뉴</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E1D4; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px"><span style="width: 52px; height: 52px; border-radius: 14px; background: #E6EFEA; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#255B45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg></span><span style="font-size: 20px; font-weight: 500">복잡한 옵션 선택</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E1D4; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px"><span style="width: 52px; height: 52px; border-radius: 14px; background: #E6EFEA; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#255B45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M8.5 11h5M11 8.5v5"></path></svg></span><span style="font-size: 20px; font-weight: 500">작은 글씨</span></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E1D4; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px"><span style="width: 52px; height: 52px; border-radius: 14px; background: #E6EFEA; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#255B45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18M7 15h4"></path></svg></span><span style="font-size: 20px; font-weight: 500">여러 단계의 결제</span></div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding-top: 28px; border-top: 1px solid #E4E1D4">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#255B45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+<p style="margin: 0; font-size: 24px; font-weight: 600; color: #255B45; line-height: 1.5">고령층도 쉽고 편리하게 사용할 수 있는 카페 키오스크 UX 서비스가 필요하다.</p>
+</div>
+</div>
+</section>
+
+<section class="slide" style="background: #EEF3EC">
+<div class="wrap">
+<p class="eyebrow">01 · 문제 정의</p>
+<h2 class="h2">시니어들이 겪는 키오스크 문제</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<div class="card" style="background: #FFFFFF; padding: 32px 28px; display: flex; flex-direction: column; gap: 20px">
+<span style="font: 700 40px 'DM Sans', sans-serif; color: #255B45">01</span>
+<p style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.4">심리적<br>부담감</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #5B605D">뒷사람이 기다린다는 압박, 틀릴까 봐 망설여지는 마음</p>
+</div>
+<div class="card" style="background: #FFFFFF; padding: 32px 28px; display: flex; flex-direction: column; gap: 20px">
+<span style="font: 700 40px 'DM Sans', sans-serif; color: #255B45">02</span>
+<p style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.4">글자 및 버튼의<br>불편함</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #5B605D">작은 글씨와 좁은 버튼, 읽기 어려운 외래어 표기</p>
+</div>
+<div class="card" style="background: #FFFFFF; padding: 32px 28px; display: flex; flex-direction: column; gap: 20px">
+<span style="font: 700 40px 'DM Sans', sans-serif; color: #255B45">03</span>
+<p style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.4">많은 정보의<br>혼란</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #5B605D">한 화면 가득한 메뉴와 세부 옵션 속에서 길을 잃음</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap" style="gap: 28px">
+<p class="eyebrow">02 · 디자인 필요사항</p>
+<h2 class="h2">인터뷰 핵심 질문</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div class="card" style="flex: 1 1 380px; min-width: 0; padding: 32px; background: #FFFFFF; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.5">Q. 키오스크로 모바일 상품권을 사용할 때 어려움을 겪은 적이 있나요?</p>
+<div style="display: flex; align-items: center; gap: 28px">
+<div role="img" aria-label="매우 그렇다 41.7%, 약간 그렇다 33.3%, 기타 25%" style="flex: none; width: 190px; height: 190px; border-radius: 50%; background: conic-gradient(#255B45 0 41.7%, #8FB09A 41.7% 75.0%, #B5B7B5 75.0% 100%); display: flex; align-items: center; justify-content: center">
+<div style="width: 118px; height: 118px; border-radius: 50%; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font: 700 28px 'DM Sans', sans-serif; color: #255B45">75%</span><span style="font-size: 14px; color: #5B605D">그렇다</span></div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 10px; font-size: 18px"><span style="flex: none; width: 14px; height: 14px; border-radius: 4px; background: #255B45"></span><span style="flex: 1; min-width: 0; line-height: 1.4">매우 그렇다</span><span style="font: 500 20px 'DM Sans', sans-serif">41.7%</span></div><div style="display: flex; align-items: center; gap: 10px; font-size: 18px"><span style="flex: none; width: 14px; height: 14px; border-radius: 4px; background: #8FB09A"></span><span style="flex: 1; min-width: 0; line-height: 1.4">약간 그렇다</span><span style="font: 500 20px 'DM Sans', sans-serif">33.3%</span></div><div style="display: flex; align-items: center; gap: 10px; font-size: 18px"><span style="flex: none; width: 14px; height: 14px; border-radius: 4px; background: #B5B7B5"></span><span style="flex: 1; min-width: 0; line-height: 1.4">기타</span><span style="font: 500 20px 'DM Sans', sans-serif">25%</span></div></div>
+</div>
+</div>
+<div class="card" style="flex: 1 1 380px; min-width: 0; padding: 32px; background: #FFFFFF; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.5">Q. 키오스크를 이용할 때 가장 어려움을 느끼는 부분은?</p>
+<div style="display: flex; align-items: center; gap: 28px">
+<div role="img" aria-label="원하는 메뉴 위치 찾기 33.3%, 글자 크기나 사용성 / 복잡한 세부옵션 25%, 기타 41.7%" style="flex: none; width: 190px; height: 190px; border-radius: 50%; background: conic-gradient(#255B45 0 33.3%, #8FB09A 33.3% 58.3%, #B5B7B5 58.3% 100%); display: flex; align-items: center; justify-content: center">
+<div style="width: 118px; height: 118px; border-radius: 50%; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font: 700 28px 'DM Sans', sans-serif; color: #255B45">33.3%</span><span style="font-size: 14px; color: #5B605D">메뉴 위치</span></div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 10px; font-size: 18px"><span style="flex: none; width: 14px; height: 14px; border-radius: 4px; background: #255B45"></span><span style="flex: 1; min-width: 0; line-height: 1.4">원하는 메뉴 위치 찾기</span><span style="font: 500 20px 'DM Sans', sans-serif">33.3%</span></div><div style="display: flex; align-items: center; gap: 10px; font-size: 18px"><span style="flex: none; width: 14px; height: 14px; border-radius: 4px; background: #8FB09A"></span><span style="flex: 1; min-width: 0; line-height: 1.4">글자 크기나 사용성 / 복잡한 세부옵션</span><span style="font: 500 20px 'DM Sans', sans-serif">25%</span></div><div style="display: flex; align-items: center; gap: 10px; font-size: 18px"><span style="flex: none; width: 14px; height: 14px; border-radius: 4px; background: #B5B7B5"></span><span style="flex: 1; min-width: 0; line-height: 1.4">기타</span><span style="font: 500 20px 'DM Sans', sans-serif">41.7%</span></div></div>
+</div>
+</div>
+</div>
+<div class="card" style="padding: 28px 32px; background: #FFFFFF; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<p style="margin: 0 12px 0 0; font-size: 20px; font-weight: 600">Q. 추가되면 좋겠는 기능</p>
+<span style="padding: 10px 18px; border-radius: 999px; background: #FFFFFF; border: 1px solid #CFCBBB; font-size: 18px; font-weight: 500">글자 및 아이콘 확대</span>
+<span style="padding: 10px 18px; border-radius: 999px; background: #FFFFFF; border: 1px solid #CFCBBB; font-size: 18px; font-weight: 500">시간 제한 완화</span>
+<span style="padding: 10px 18px; border-radius: 999px; background: #255B45; color: #FFFFFF; font-size: 18px; font-weight: 500">음성 안내 지원</span>
+<span style="padding: 10px 18px; border-radius: 999px; background: #FFFFFF; border: 1px solid #CFCBBB; font-size: 18px; font-weight: 500">단순화된 결제 및 간편한 상품권 인식</span>
+</div>
+</div>
+</section>
+
+<section class="slide" style="background: #EEF3EC">
+<div class="wrap" style="gap: 28px">
+<p class="eyebrow">02 · 디자인 필요사항</p>
+<h2 class="h2">어르신들의 목소리가 기능이 되었어요</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div class="card" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; padding: 32px 36px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 21px; line-height: 1.7"><p style="margin: 0">"키오스크가 세로로 되어있잖아, 근데 가로로 할 수는 없었던 거야?</p><p style="margin: 0">내가 장바구니에 담은 거 영수증이 나열되는 것마냥 오른쪽에 쫘르륵 쓰여있고 그러면 좋겠어"</p></div>
+<p style="margin: 0; padding-top: 18px; border-top: 1px solid #E4E1D4; font-size: 22px; font-weight: 600; color: #255B45">→ 가로형 키오스크 / 장바구니 내역 나열 UI 채택</p>
+</div>
+<div class="card" style="flex: 1 1 460px; min-width: 0; background: #FFFFFF; padding: 32px 36px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 21px; line-height: 1.7"><p style="margin: 0">"직원 호출 넣어주거나 그냥 화면 안 뚜드리고 말로만 해도 주문이 되면 좋을 것 같아"</p></div>
+<p style="margin: 0; padding-top: 18px; border-top: 1px solid #E4E1D4; font-size: 22px; font-weight: 600; color: #255B45">→ 말로 주문하는 서비스 채택</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap" style="flex-direction: row; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p class="eyebrow">03 · 아이디어 1</p>
+<h2 class="h2">가로형 분할 키오스크</h2>
+<p style="margin: 0; font-size: 24px; font-weight: 500; color: #255B45; line-height: 1.5">주문하는 동안 내가 선택한 메뉴를<br>항상 확인할 수 있게</p>
+<p class="lead">화면을 왼쪽과 오른쪽으로 나눠, 왼쪽에서는 기존처럼 메뉴와 옵션을 고르고 오른쪽에는 영수증 형태의 주문 내역을 상시 보여 줍니다.</p>
+</div>
+<div style="flex: 1.3 1 520px; min-width: 0; background: #1F2422; border-radius: 28px; padding: 14px">
+<div style="display: flex; border-radius: 18px; overflow: hidden; background: #FAF8F1; min-height: 380px">
+<div style="flex: 1.6; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 8px"><span style="padding: 8px 16px; border-radius: 999px; background: #255B45; color: #FFFFFF; font-size: 16px; font-weight: 500">커피</span><span style="padding: 8px 16px; border-radius: 999px; background: #F3F0E6; font-size: 16px">논커피</span><span style="padding: 8px 16px; border-radius: 999px; background: #F3F0E6; font-size: 16px">차</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px"><img src="images/americano.jpg" alt="아메리카노" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px"><span style="font-size: 19px; font-weight: 600">아메리카노</span><span style="font-size: 16px; color: #5B605D">3,500원</span></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 6px"><img src="images/cafe-latte.jpg" alt="카페라떼" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px"><span style="font-size: 19px; font-weight: 600">카페라떼</span><span style="font-size: 16px; color: #5B605D">4,000원</span></div>
+</div>
+</div>
+<div style="flex: 1; background: #FFFFFF; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px; border-left: 1px solid #E4E1D4">
+<span style="font-size: 18px; font-weight: 600">주문 내역 <span style="color: #255B45">2</span></span>
+<div style="border-bottom: 1px dashed #CFCBBB; padding-bottom: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 500">아메리카노</span><span style="font-size: 15px"><span class="warm">따뜻하게</span> · 1잔</span><span style="font-size: 15px; align-self: flex-end">3,500원</span></div>
+<div style="border-bottom: 1px dashed #CFCBBB; padding-bottom: 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 500">카페라떼</span><span style="font-size: 15px"><span class="cold">차갑게</span> · 1잔</span><span style="font-size: 15px; align-self: flex-end">4,000원</span></div>
+<div style="margin-top: auto; display: flex; justify-content: space-between; font-size: 18px; font-weight: 600"><span>합계</span><span>7,500원</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" style="background: #EEF3EC">
+<div class="wrap" style="flex-direction: row; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p class="eyebrow">03 · 아이디어 2</p>
+<h2 class="h2">AI 대화형 주문 키오스크</h2>
+<p style="margin: 0; font-size: 24px; font-weight: 500; color: #255B45; line-height: 1.5">메뉴 이름과 주문 방법을 몰라도,<br>일상적인 대화만으로</p>
+<p class="lead">원하는 음료를 음성이나 텍스트로 자유롭게 설명하면, AI가 대화를 이어 가며 주문을 완성해 줍니다.</p>
+</div>
+<div style="flex: 1.1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="align-self: flex-end; max-width: 80%; padding: 18px 22px; border-radius: 22px 22px 6px 22px; background: #255B45; color: #FFFFFF; font-size: 21px; line-height: 1.5">달달하고 시원한 커피 한 잔 줘요</div>
+<div style="align-self: flex-start; max-width: 80%; padding: 18px 22px; border-radius: 22px 22px 22px 6px; background: #FFFFFF; font-size: 21px; line-height: 1.5">바닐라라떼 <span class="cold">차갑게</span> 한 잔 담았어요. 더 필요하신 게 있나요?</div>
+<div style="align-self: flex-end; max-width: 80%; padding: 18px 22px; border-radius: 22px 22px 6px 22px; background: #255B45; color: #FFFFFF; font-size: 21px; line-height: 1.5">아니, 하나 더 해 줘</div>
+<div style="align-self: flex-start; max-width: 80%; padding: 18px 22px; border-radius: 22px 22px 22px 6px; background: #FFFFFF; font-size: 21px; line-height: 1.5">바닐라라떼를 2잔으로 바꿨어요.</div>
+</div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap" style="flex-direction: row; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p class="eyebrow">04 · 두 아이디어의 결합</p>
+<h2 class="h2">말하는 즉시,<br>장바구니에 쌓여요</h2>
+<p class="lead">가로형 화면에서 터치와 AI 음성 주문을 함께 지원합니다. 인식된 내용은 별도 확인 없이 바로 오른쪽 주문 내역에 반영되고, 잘못 담기면 말로 고치거나 내역에서 직접 수정하면 됩니다.</p>
+<p style="margin: 0; font-size: 18px; color: #5B605D; line-height: 1.6">소음 등으로 음성 주문이 어려울 땐 터치 주문으로 전환할 수 있어요.</p>
+</div>
+<div style="flex: 1.3 1 540px; min-width: 0; background: #1F2422; border-radius: 28px; padding: 14px">
+<div style="display: flex; border-radius: 18px; overflow: hidden; background: #FAF8F1; height: 420px">
+<div style="flex: 1.4; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<span style="font-size: 20px; font-weight: 600">AI 음성 주문</span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px; overflow: hidden">
+<div id="demo-chat" style="display: contents"></div>
+</div>
+<button type="button" id="demo-button" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border: none; border-radius: 16px; background: #255B45; color: #FFFFFF; font: 600 20px 'Noto Sans KR', sans-serif; cursor: pointer">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v4"></path></svg><span id="demo-label">AI 음성 주문 시작</span></button>
+</div>
+<div style="flex: 1; min-width: 0; background: #FFFFFF; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px; border-left: 1px solid #E4E1D4">
+<span style="font-size: 18px; font-weight: 600">주문 내역 <span style="color: #255B45"><span id="demo-count">0</span></span></span>
+<p id="demo-empty" style="margin: 0; font-size: 16px; color: #5B605D">아직 담긴 메뉴가 없어요</p>
+<div id="demo-items" style="display: contents"></div>
+<div style="margin-top: auto; display: flex; justify-content: space-between; font-size: 18px; font-weight: 600"><span>합계</span><span id="demo-total">0원</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" style="background: #EEF3EC">
+<div class="wrap" style="flex-direction: row; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p class="eyebrow">05 · 정보 구조</p>
+<h2 class="h2">IA</h2>
+<p class="lead">메인 화면 → 주문 시작 → 매장/포장 선택 → 주문 화면. 주문 화면 안에 터치 주문과 AI 주문 버튼이 나란히 있고, 주문 내역은 우측에 상시 표시됩니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 17px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #E6E2FA; border: 1px solid #8C7FD6"></span>화면 단계</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 4px; background: #FBE5DD; border: 1px solid #C9846B"></span>AI 음성 주문 기능</span>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center"><img src="images/ia.png" alt="온유 키오스크 IA 구조도" style="max-width: 100%; height: 600px; object-fit: contain; background: #FFFFFF; border-radius: 20px; padding: 12px; box-sizing: border-box"></div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap" style="flex-direction: row; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p class="eyebrow">05 · 주문 방법</p>
+<h2 class="h2">User Flow</h2>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 20px; line-height: 1.5; font-weight: 600">
+<div style="display: flex; gap: 14px"><span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #255B45; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: 800 18px 'DM Sans', sans-serif">1</span><span>주문 시작 후 매장 / 포장 선택</span></div>
+<div style="display: flex; gap: 14px"><span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #255B45; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: 800 18px 'DM Sans', sans-serif">2</span><span>터치로 고르거나, AI 주문 버튼을 눌러 말로 주문</span></div>
+<div style="display: flex; gap: 14px"><span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #255B45; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: 800 18px 'DM Sans', sans-serif">3</span><span>우측 주문 내역에서 확인 · 수정</span></div>
+<div style="display: flex; gap: 14px"><span style="flex: none; width: 36px; height: 36px; border-radius: 18px; background: #255B45; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font: 800 18px 'DM Sans', sans-serif">4</span><span>주문 확인 → 결제 → 주문 번호 안내</span></div>
+</div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; justify-content: center"><img src="images/user-flow.png" alt="온유 키오스크 주문 흐름도" style="max-width: 100%; height: 620px; object-fit: contain; background: #FFFFFF; border-radius: 20px; padding: 12px; box-sizing: border-box"></div>
+</div>
+</section>
+
+<section class="slide" style="background: #EDEDED">
+<div class="wrap" style="gap: 28px">
+<p class="eyebrow">06 · 디자인 시스템</p>
+<h2 class="h2">편안하게 읽히는 온유의 디자인 시스템</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<div class="card" style="flex: 1.4 1 520px; min-width: 0; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 20px; font-weight: 600">Color</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 14px; background: #E8E9DD; border: 1px solid #DEDEDA"></div><span style="font-size: 16px; font-weight: 500">Canvas</span><span style="font: 500 15px 'DM Sans', sans-serif; color: #5B605D">#E8E9DD · 배경</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 14px; background: #F0EEE3; border: 1px solid #DEDEDA"></div><span style="font-size: 16px; font-weight: 500">Surface</span><span style="font: 500 15px 'DM Sans', sans-serif; color: #5B605D">#F0EEE3 · 카드</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 14px; background: #E0E5D5; border: 1px solid #DEDEDA"></div><span style="font-size: 16px; font-weight: 500">Surface soft</span><span style="font: 500 15px 'DM Sans', sans-serif; color: #5B605D">#E0E5D5 · 헤더</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 14px; background: #242C28; border: 1px solid #DEDEDA"></div><span style="font-size: 16px; font-weight: 500">Text</span><span style="font: 500 15px 'DM Sans', sans-serif; color: #5B605D">#242C28 · 본문</span></div><div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 14px; background: #255B45; border: 1px solid #DEDEDA"></div><span style="font-size: 16px; font-weight: 500">Green</span><span style="font: 500 15px 'DM Sans', sans-serif; color: #5B605D">#255B45 · 주요 버튼</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 14px; background: #204E3C; border: 1px solid #DEDEDA"></div><span style="font-size: 16px; font-weight: 500">Green dark</span><span style="font: 500 15px 'DM Sans', sans-serif; color: #5B605D">#204E3C · 강조</span></div>
+
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 14px; background: #9A4128; border: 1px solid #DEDEDA"></div><span style="font-size: 16px; font-weight: 500">Warm</span><span style="font: 500 15px 'DM Sans', sans-serif; color: #5B605D">#9A4128 · 따뜻하게</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="height: 72px; border-radius: 14px; background: #245B84; border: 1px solid #DEDEDA"></div><span style="font-size: 16px; font-weight: 500">Cold</span><span style="font: 500 15px 'DM Sans', sans-serif; color: #5B605D">#245B84 · 차갑게</span></div>
+</div>
+<p style="margin: 0; font-size: 16px; color: #5B605D; line-height: 1.6">눈이 편한 세이지 톤 배경에 진한 초록 한 가지로 행동을 안내하고, 온도는 글자색으로 구분해요.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="card" style="background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 20px; font-weight: 600">Typography</p>
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-size: 44px; font-weight: 700; letter-spacing: -0.05em">가나다</span><span style="font-size: 17px; color: #5B605D">Noto Sans KR · 한글 전체, 기본 20px</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font: 700 40px 'DM Sans', sans-serif">3,500</span><span style="font-size: 17px; color: #5B605D">DM Sans · 숫자와 영문</span></div>
+</div>
+<div class="card" style="background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 20px; font-weight: 600">Components</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<span style="display: inline-flex; align-items: center; gap: 8px; min-height: 64px; padding: 0 22px; border-radius: 16px; background: #255B45; color: #FFFFFF; font-size: 19px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v4"></path></svg>AI 음성 주문 시작</span>
+<span style="display: inline-flex; align-items: center; min-height: 64px; padding: 0 22px; border-radius: 16px; border: 2px solid #A6B496; font-size: 19px; font-weight: 500">음성 주문 종료</span>
+</div>
+<p style="margin: 0; font-size: 18px">온도 표기: <span class="warm">따뜻하게</span> · <span class="cold">차갑게</span></p>
+<p style="margin: 0; font-size: 16px; color: #5B605D">버튼 최소 높이 64px · 포커스 링 3px <span style="font-family: 'DM Sans', sans-serif">#C3914D</span></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide">
+<div class="wrap" style="flex-direction: row; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 560px; min-width: 0; max-width: 900px; display: flex; flex-direction: column; gap: 14px">
+<p class="eyebrow">07 · 해결한 문제</p>
+<h2 class="h2" style="margin-bottom: 6px">이렇게 바뀌었어요</h2>
+<div class="card" style="background: #FFFFFF; padding: 16px 24px; display: flex; align-items: center; gap: 20px"><span style="flex: none; width: 44px; font: 700 28px 'DM Sans', sans-serif; color: #255B45">01</span><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 17px; color: #5B605D; text-decoration: line-through">심리적 부담감</span><span style="font-size: 20px; font-weight: 600; line-height: 1.4">AI와 대화하듯 말로 주문하고, 언제든 "도움이 필요해요"</span></div></div>
+<div class="card" style="background: #FFFFFF; padding: 16px 24px; display: flex; align-items: center; gap: 20px"><span style="flex: none; width: 44px; font: 700 28px 'DM Sans', sans-serif; color: #255B45">02</span><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 17px; color: #5B605D; text-decoration: line-through">글자 및 버튼의 불편함</span><span style="font-size: 20px; font-weight: 600; line-height: 1.4">기본 20px 큰 글자, 64px 넓은 버튼, 따뜻하게·차갑게 우리말 표기</span></div></div>
+<div class="card" style="background: #FFFFFF; padding: 16px 24px; display: flex; align-items: center; gap: 20px"><span style="flex: none; width: 44px; font: 700 28px 'DM Sans', sans-serif; color: #255B45">03</span><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 17px; color: #5B605D; text-decoration: line-through">많은 정보의 혼란</span><span style="font-size: 20px; font-weight: 600; line-height: 1.4">가로형 분할 화면, 오른쪽에 주문 내역 상시 표시</span></div></div>
+<div class="card" style="background: #FFFFFF; padding: 16px 24px; display: flex; align-items: center; gap: 20px"><span style="flex: none; width: 44px; font: 700 28px 'DM Sans', sans-serif; color: #255B45">04</span><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 17px; color: #5B605D; text-decoration: line-through">결제 시스템의 복잡함</span><span style="font-size: 20px; font-weight: 600; line-height: 1.4">할인·쿠폰 → 주문 내역 → 결제 방법, 3단계로 정리한 결제</span></div></div>
+</div>
+</div>
+<a href="https://aicafekiosk-bay.vercel.app/" target="_blank" rel="noopener" style="position: absolute; right: 72px; bottom: 40px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 19px; color: #255B45">키오스크 체험하기 · <span style="font-family: 'DM Sans', sans-serif; text-decoration: underline">aicafekiosk-bay.vercel.app</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+</section>
+
+<section class="slide" style="background: #204E3C; flex-direction: column; gap: 32px">
+<div style="width: 100%; max-width: 1040px; display: flex; flex-direction: column; gap: 28px; align-items: center">
+<h2 style="margin: 0; font-size: 28px; font-weight: 400; color: #FFFFFF; text-align: center">영상으로도 만나보세요!</h2>
+<!-- 영상 넣는 법: 아래 div를 <video src="videos/intro.mp4" controls style="width: 100%; max-width: 1000px; aspect-ratio: 16 / 9; border-radius: 24px; background: #000"></video> 로 바꾸세요 -->
+<div id="intro-video" style="width: 100%; max-width: 1000px; aspect-ratio: 16 / 9; border-radius: 24px; background: #2F6650; color: #D9E6DE; display: flex; align-items: center; justify-content: center; font-size: 22px">소개 영상 자리</div>
+<p style="margin: 0; font-size: 17px; color: #D9E6DE">AI_Cafe_Kiosk · DMD 박주영</p>
+</div>
+</section>
+
+</main>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; padding: 28px 64px; display: flex; align-items: center; justify-content: space-between; pointer-events: none">
+<div style="display: flex; align-items: center; gap: 10px; color: #255B45; font-size: 28px; font-weight: 600; letter-spacing: -0.08em">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><path d="M6 2v2M10 2v2M14 2v2"></path></svg>온유</div>
+<span style="padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.9); font: 700 16px 'DM Sans', sans-serif; color: #1F2422"><span id="page-label">01 / 13</span></span>
+</div>
+
+<nav id="dots" aria-label="슬라이드 이동" style="position: absolute; right: 28px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px">
+
+</nav>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

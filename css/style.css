@@ -1,0 +1,44 @@
+body{margin:0;background:#FAF8F1;font-family:'Noto Sans KR',sans-serif;color:#1F2422;letter-spacing:-0.025em}
+a{color:#255B45}a:hover{color:#204E3C}
+.slide{height:100%;margin-bottom:20px;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;padding:112px 64px 64px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.wrap{width:100%;max-width:1200px;display:flex;flex-direction:column;gap:36px}
+.eyebrow{margin:0;font:700 18px 'DM Sans','Noto Sans KR',sans-serif;color:#255B45;letter-spacing:0.04em}
+.h2{margin:0;font-size:clamp(28px,2.9vw,40px);font-weight:600;line-height:1.25;letter-spacing:-0.04em}
+.lead{margin:0;font-size:22px;line-height:1.65;color:#5B605D}
+.card{background:#F3F0E6;border:1px solid #E4E1D4;border-radius:24px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:64px;padding:0 30px;border-radius:16px;font:600 21px 'Noto Sans KR',sans-serif;text-decoration:none;cursor:pointer;border:2px solid #255B45}
+.btn:focus-visible,.dot:focus-visible{outline:3px solid #C3914D;outline-offset:4px}
+.dot{width:14px;height:14px;padding:0;border-radius:7px;border:2px solid #255B45;cursor:pointer;transition:height .2s,background .2s}
+.warm{color:#9A4128;font-weight:500}.cold{color:#245B84;font-weight:500}
+
+/* ---- 페이지 공통 ---- */
+html,body{height:100%;overflow:hidden}
+*{box-sizing:border-box}
+#scroller{scrollbar-width:none}
+#scroller::-webkit-scrollbar{display:none}
+button{font-family:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #C3914D;outline-offset:4px}
+.dot.is-active{height:34px;background:#255B45}
+.chat-line{max-width:85%;padding:12px 16px;font-size:17px;line-height:1.45;animation:pop .25s ease-out}
+.chat-line.user{align-self:flex-end;border-radius:16px 16px 4px 16px;background:#255B45;color:#FFFFFF}
+.chat-line.ai{align-self:flex-start;border-radius:16px 16px 16px 4px;background:#FFFFFF}
+.receipt-row{animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 작은 보조 텍스트는 가독성을 위해 한 단계씩 소폭 확대 */
+[style*="font-size: 14px"]{font-size:15px!important}
+[style*="font-size: 15px"]{font-size:16px!important}
+[style*="font-size: 16px"]{font-size:17px!important}
+[style*="font-size: 17px"]{font-size:18px!important}
+[style*="font-size: 18px"]{font-size:19px!important}
+/* 행간은 과도하게 좁히지 않도록 소폭만 조정 */
+[style*="line-height: 1.4"]{line-height:1.35!important}
+[style*="line-height: 1.5"]{line-height:1.45!important}
+[style*="line-height: 1.6"]{line-height:1.55!important}
+[style*="line-height: 1.65"]{line-height:1.60!important}
+[style*="line-height: 1.75"]{line-height:1.70!important}
+/* 얇은 텍스트는 눈에 띄지 않는 범위에서 한 단계만 강화 */
+[style*="font-weight: 400"]{font-weight:500!important}
+[style*="font-weight: 500"]{font-weight:600!important}
+@media (prefers-reduced-motion:reduce){#scroller{scroll-behavior:auto!important}.chat-line,.receipt-row{animation:none}.dot{transition:none}}
+/* 태블릿·모바일: 한 장에 다 안 들어가면 장 안에서 스크롤 */
+@media (max-width:900px),(max-height:700px){.slide{padding:96px 24px 40px;height:auto;min-height:100%;overflow:visible}#scroller{scroll-snap-type:y proximity!important}#dots{display:none!important}}
